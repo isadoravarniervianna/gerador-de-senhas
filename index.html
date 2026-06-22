@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Senhas Seguras</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>
+            🔐 Gerador
+            <span>seguro</span>
+        </h1>
+        <p class="subtitle">Crie senhas fortes e exclusivas</p>
+
+        <!-- Exibição da senha -->
+        <div class="password-display">
+            <input type="text" id="senha" readonly placeholder="Clique em gerar" />
+            <button class="btn-copy" id="btnCopiar" title="Copiar senha">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Controles -->
+        <div class="controls">
+            <div class="control-group">
+                <div class="control-label">
+                    <span>🔢 Comprimento</span>
+                    <span id="tamanhoValor">16</span>
+                </div>
+                <input type="range" id="tamanho" min="6" max="40" value="16" />
+            </div>
+
+            <div class="control-group">
+                <div class="checkboxes">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="maiusculas" checked /> A-Z
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="minusculas" checked /> a-z
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="numeros" checked /> 0-9
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="especiais" checked /> !@#$%
+                    </label>
+                </div>
+            </div>
+
+            <!-- Indicador de força -->
+            <div class="strength">
+                <span style="color:#b0b0d0; font-size:14px;">💪 Força</span>
+                <div class="strength-bar">
+                    <div class="strength-fill" id="forcaBarra"></div>
+                </div>
+                <span class="strength-label" id="forcaTexto">Média</span>
+            </div>
+        </div>
+
+        <!-- Botão gerar -->
+        <button class="btn-generate" id="gerarBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2L13 10" />
+                <path d="M21 2L14.5 21.5L10.5 13.5L2.5 9.5L21 2Z" />
+            </svg>
+            Gerar nova senha
+        </button>
+
+        <div class="footer-msg">
+            ⚡ Senha gerada localmente, nada é armazenado.
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
